@@ -1,15 +1,13 @@
-# RazerSSTMicrophone
+# GigabyteSSTMicrophone
 
-I built RazerSSTMicrophone to get the internal digital microphones working on my **Razer Blade 17 (2022), RZ09-0423**, using the Intel Alder Lake Smart Sound DSP and Sound Open Firmware IPC3.
+Internal digital microphone support for the **GIGABYTE GAMING A16
+(GA6H / CTH)** under macOS, adapted from
+[MarkPLacer/RazerSSTMicrophone](https://github.com/MarkPLacer/RazerSSTMicrophone).
 
-**AI assistance:** This driver was largely written with the help of AI, specifically **GPT-6.1 Sol**. I developed and tested it on my own laptop with that assistance, building on the upstream projects credited below.
-
-**Status: working on my laptop; experimental source preview.** I recorded and heard my own voice in Voice Memos, and repeated CoreAudio open/capture/close tests passed across several boots. I still need to resolve sleep/wake: one wake attempt left my display frozen, so I manually restarted the laptop. I have not established whether the microphone driver caused that failure.
-
-## Fork: GIGABYTE GAMING A16 (GA6H / CTH)
-
-This fork adapts the driver to a **GIGABYTE GAMING A16** with Intel Core i7-13620H
-(Raptor Lake-P) and Realtek ALC245, verified on **macOS 26.7.3 (25G342)**.
+**Status: working** on macOS 26.7.3 (25G342), Intel Core i7-13620H
+(Raptor Lake-P) with Realtek ALC245. Voice capture verified with the
+built-in array (48 kHz, 2 channels) while AppleHDA keeps playback on
+the ALC245.
 
 | Item | Value |
 | --- | --- |
@@ -22,8 +20,9 @@ This fork adapts the driver to a **GIGABYTE GAMING A16** with Intel Core i7-1362
 Changes from upstream:
 
 - `bindPCI()` matches `8086:51ca` / `1458:6011`.
-- `hardware/gigabyte-a16.json` selects **PDM0**; `tools/generate-dai.py` reads that
-  profile and only enforces the pinned upstream hash for the PDM1 configuration.
+- `hardware/gigabyte-a16.json` selects **PDM0**; `tools/generate-dai.py`
+  reads that profile and only enforces the pinned upstream hash for the
+  PDM1 configuration.
 - User-visible name and I/O UID are Gigabyte-specific.
 
 Status on this machine: **working**. Voice capture verified with the built-in array
@@ -37,6 +36,14 @@ system kernel collection, so OpenCore/EFI injection cannot resolve it. The drive
 dormant until a root client sets `PublishMicrophone=true`, so a small LaunchDaemon runs
 `kmutil load -p` plus the `publish` helper at boot. See `docs/INSTALL.md` for the
 upstream integration and recovery requirements.
+
+## Upstream: RazerSSTMicrophone
+
+I built RazerSSTMicrophone to get the internal digital microphones working on my **Razer Blade 17 (2022), RZ09-0423**, using the Intel Alder Lake Smart Sound DSP and Sound Open Firmware IPC3.
+
+**AI assistance:** This driver was largely written with the help of AI, specifically **GPT-6.1 Sol**. I developed and tested it on my own laptop with that assistance, building on the upstream projects credited below.
+
+**Status: working on my laptop; experimental source preview.** I recorded and heard my own voice in Voice Memos, and repeated CoreAudio open/capture/close tests passed across several boots. I still need to resolve sleep/wake: one wake attempt left my display frozen, so I manually restarted the laptop. I have not established whether the microphone driver caused that failure.
 
 ## Supported hardware
 
