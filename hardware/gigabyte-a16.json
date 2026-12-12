@@ -1,0 +1,26 @@
+{
+  "tested_model": "GIGABYTE GAMING A16 (GA6H / CTH), Realtek ALC245",
+  "tested_bios": "unknown",
+  "pci_vendor": "8086",
+  "pci_device": "51ca",
+  "pci_subsystem_vendor": "1458",
+  "pci_subsystem_device": "6011",
+  "pci_address": "00:1f.3",
+  "dsp": "Raptor Lake / cAVS 2.5, host-managed core mask 1 (sof-rpl.ri is a symlink to sof-adl.ri in sof-bin)",
+  "capture": {
+    "physical_pdm_controller": 0,
+    "microphones": ["A", "B"],
+    "io_clock_hz": 38400000,
+    "clock_divisor": 16,
+    "pdm_clock_hz": 2400000,
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "container_bits": 32,
+    "nhlt_valid_bits": 16,
+    "clock_edge": 0,
+    "clock_skew": 0,
+    "duty_min_percent": 48,
+    "duty_max_percent": 52
+  },
+  "provenance": "Adapted from MarkPLacer/RazerSSTMicrophone for 8086:51ca / 1458:6011. PDM controller 0 is inferred from Linux CachyOS: snd_hda_intel reports 'Digital mics found on Skylake+ platform, using SOF driver', 'DMICs detected in NHLT tables: 2', firmware intel/sof/sof-rpl.ri 2.2.0-57864 IPC3 ABI 3.22.1 and topology sof-hda-generic-2ch.tplg, with working 2-channel 48 kHz capture. The board NHLT declares a 2ch/48kHz/16-bit WAVEFORMATEXTENSIBLE DMIC stream. PDM index, clock and duty are NOT yet hardware-verified on this board."
+}

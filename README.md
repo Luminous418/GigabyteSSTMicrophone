@@ -6,6 +6,38 @@ I built RazerSSTMicrophone to get the internal digital microphones working on my
 
 **Status: working on my laptop; experimental source preview.** I recorded and heard my own voice in Voice Memos, and repeated CoreAudio open/capture/close tests passed across several boots. I still need to resolve sleep/wake: one wake attempt left my display frozen, so I manually restarted the laptop. I have not established whether the microphone driver caused that failure.
 
+## Fork: GIGABYTE GAMING A16 (GA6H / CTH)
+
+This fork adapts the driver to a **GIGABYTE GAMING A16** with Intel Core i7-13620H
+(Raptor Lake-P) and Realtek ALC245, verified on **macOS 26.7.3 (25G342)**.
+
+| Item | Value |
+| --- | --- |
+| Intel audio function | `8086:51ca`, subsystem `1458:6011`, `00:1f.3` |
+| DSP / firmware | Raptor Lake cAVS 2.5; `sof-rpl.ri` is a symlink to `sof-adl.ri` in sof-bin (SOF 2.2.0-57864, IPC3 ABI 3.22.1) |
+| Microphone path | PDM0, microphones A+B, two channels, 2.4 MHz PDM clock, 48-52% duty |
+| Capture | 48 kHz, 2 channels, 32-bit containers |
+| Linux reference | `snd_hda_intel`: "Digital mics found on Skylake+ platform, using SOF driver", "DMICs detected in NHLT tables: 2", topology `sof-hda-generic-2ch.tplg`, voice recorded from the `DMIC` device |
+
+Changes from upstream:
+
+- `bindPCI()` matches `8086:51ca` / `1458:6011`.
+- `hardware/gigabyte-a16.json` selects **PDM0**; `tools/generate-dai.py` reads that
+  profile and only enforces the pinned upstream hash for the PDM1 configuration.
+- User-visible name and I/O UID are Gigabyte-specific.
+
+Status on this machine: **working**. Voice capture verified with the built-in array
+(peak ~0.5-1.0 and RMS ~0.15 at the default +30 dB software gain) while AppleHDA keeps
+playback on the ALC245.
+
+### Installation on this machine
+
+The kext must live in `/Library/Extensions`: it links `IOAudioFamily`, which is in the
+system kernel collection, so OpenCore/EFI injection cannot resolve it. The driver stays
+dormant until a root client sets `PublishMicrophone=true`, so a small LaunchDaemon runs
+`kmutil load -p` plus the `publish` helper at boot. See `docs/INSTALL.md` for the
+upstream integration and recovery requirements.
+
 ## Supported hardware
 
 | Item | Tested configuration |

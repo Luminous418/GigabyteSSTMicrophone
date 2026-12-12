@@ -11,8 +11,8 @@ IOWorkLoop *RazerMicAudioDevice::getWorkLoop() const {
 }
 bool RazerMicAudioDevice::initHardware(IOService *provider) {
     if(!owner_ || !IOAudioDevice::initHardware(provider))return false;
-    setDeviceName("Razer Internal Microphone");setDeviceShortName("Razer Mic");
-    setManufacturerName("Razer Blade 17");setDeviceModelName("Blade 17 PDM1 Stereo Microphone");
+    setDeviceName("Gigabyte Internal Microphone");setDeviceShortName("Gigabyte Mic");
+    setManufacturerName("GIGABYTE");setDeviceModelName("A16 PDM0 Stereo Microphone");
     setDeviceTransportType(kIOAudioDeviceTransportTypeBuiltIn);
     setDeviceCanBeDefault(kIOAudioDeviceCanBeDefaultInput);
     engine_=new RazerMicAudioEngine;
@@ -32,7 +32,7 @@ bool RazerMicAudioEngine::initWithOwner(RazerSSTMicrophone *owner) {
 bool RazerMicAudioEngine::initHardware(IOService *provider) {
     if(!owner_ || !filter_ || !IOAudioEngine::initHardware(provider))return false;
     auto *ring=owner_->captureBuffer();if(!ring)return false;
-    setDescription("Razer PDM1 internal microphone capture");
+    setDescription("Gigabyte PDM0 internal microphone capture");
     IOAudioSampleRate rate={RazerPCM::Rate,0};setSampleRate(&rate);
     setNumSampleFramesPerBuffer(RazerPCM::Frames);setSampleOffset(480);
     setInputSampleLatency(240);setClockDomain();

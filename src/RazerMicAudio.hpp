@@ -43,7 +43,7 @@ public:
     IOReturn performAudioEngineStart() override;
     IOReturn performAudioEngineStop() override;
     UInt32 getCurrentSampleFrame() override;
-    OSString *getGlobalUniqueID() override {return OSString::withCString("RazerSSTMicrophone:8086-51C8:1A58-3005:PDM1");}
+    OSString *getGlobalUniqueID() override {return OSString::withCString("SSTMicrophone:8086-51CA:1458-6011:PDM0");}
     IOReturn performFormatChange(IOAudioStream *,const IOAudioStreamFormat *,const IOAudioSampleRate *) override;
     IOReturn convertInputSamples(const void *,void *,UInt32,UInt32,const IOAudioStreamFormat *,IOAudioStream *) override;
     void prepareForSleep();

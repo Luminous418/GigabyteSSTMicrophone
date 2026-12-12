@@ -328,8 +328,8 @@ bool RazerSSTMicrophone::bindPCI() {
     OSSafeReleaseNULL(matching);
     if(it){while(OSObject *o=it->getNextObject()) {
         auto *p=OSDynamicCast(IOPCIDevice,o);
-        if(p && p->configRead16(0)==0x8086 && p->configRead16(2)==0x51c8 &&
-            p->configRead16(0x2c)==0x1a58 && p->configRead16(0x2e)==0x3005 &&
+        if(p && p->configRead16(0)==0x8086 && p->configRead16(2)==0x51ca &&
+            p->configRead16(0x2c)==0x1458 && p->configRead16(0x2e)==0x6011 &&
             p->getBusNumber()==0 && p->getDeviceNumber()==31 && p->getFunctionNumber()==3){pci_=p;p->retain();break;}
     }it->release();}
     if(!pci_)return fail("Exact PCI device absent");
@@ -502,7 +502,7 @@ bool RazerSSTMicrophone::topology() {
     UInt32 conn1[]={16,0x30030000,34,31},conn2[]={16,0x30030000,31,35},complete[]={12,0x30130000,30};
     if(!ipc(scheduler,sizeof(scheduler),"PipelineCreate") || !ipc(buffer,sizeof(buffer),"BufferCreate") ||
        !ipc(host,sizeof(host),"HostCreate") || !ipc(dai,sizeof(dai),"DMICCreate") ||
-       !ipc(razer_dmic_dai,216,"DAIConfigPDM1") || !ipc(conn1,16,"ConnectDMICBuffer") ||
+       !ipc(razer_dmic_dai,216,"DAIConfigPDM0") || !ipc(conn1,16,"ConnectDMICBuffer") ||
        !ipc(conn2,16,"ConnectBufferHost") || !ipc(complete,12,"PipelineComplete"))return false;
     setProperty("MicrophonePipelineConfigured",true);return true;
 }
